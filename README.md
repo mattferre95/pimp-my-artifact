@@ -106,3 +106,7 @@ Made by [Matt Ferre](https://mattferre.com).
 Built with ideas and code from [taste-skill](https://github.com/Leonxlnx/taste-skill), [emilkowalski/skills](https://github.com/emilkowalski/skills) and [Paper Shaders](https://github.com/paper-design/shaders). Their licences are in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 All tasks and numbers in the pictures are samples.
+
+## Licence
+
+[MIT](LICENSE). Use the skill and the kit in anything, also paid work. The game pictures are not included, they stay mine.
