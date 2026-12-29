@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-look="plain"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clip board</title>
+<meta name="claude:search" content="An example daily dashboard for a video channel. It opens on the clip that needs a decision, with a big preview and OK and NOT OK buttons, then shows what goes out next with countdowns, new followers today, the road to 500 and 1,000, what brings followers, and deeper numbers folded away. Black and white with a red accent. Sample data.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+<style>
+/*KIT.CSS*/
+/*BOARD.CSS*/
+/* This page */
+:root{--accent:#e0243a}
+main{padding-block:clamp(16px,2vw,24px) 72px;display:grid;gap:clamp(40px,6vw,72px)}
+h1{font-size:clamp(34px,4.6vw,56px);letter-spacing:-.045em}h2{font-size:26px;margin-bottom:18px}h3{font-size:17px;letter-spacing:-.01em;line-height:1.3}
+#now{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,56px);align-items:center;min-height:min(50vh,460px)}
+.see{display:grid;grid:100%/100%;place-items:center;height:min(50vh,460px);border-radius:var(--r-big);background:var(--raise);overflow:hidden}.see img{width:auto;height:100%;max-width:100%;object-fit:cover;border-radius:0}.see .wide{width:100%}
+.ask-ok h1{margin:10px 0 14px;font-size:clamp(28px,3.4vw,42px)}.ask-ok p{margin-bottom:26px}
+#now:has(.none){min-height:220px}.none{grid-column:1/-1;display:grid;justify-items:center;gap:10px;text-align:center}
+.lane{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px 16px}
+.lane article{display:grid;gap:12px;align-content:start}.lane .shot{height:170px;border-radius:14px;background:var(--raise);display:grid;grid:100%/100%;place-items:center;overflow:hidden}.lane .shot img{height:100%;width:auto;border-radius:0}.lane .shot .wide{width:100%}
+.lane .due,.lane .out{font-size:24px;font-weight:600;letter-spacing:-.03em;line-height:1.1}.lane .end{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px)}
+.big{font-size:clamp(64px,8vw,96px);font-weight:600;letter-spacing:-.06em;line-height:1}.today p{margin:6px 0 28px}
+.head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.head h2{margin:0}
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:16px}.ab div{display:grid;gap:10px}
+@media(max-width:760px){.wrap{width:calc(100% - 32px)}#now,.two{grid-template-columns:minmax(0,1fr)}#now{min-height:0}.see{height:min(38vh,340px)}.lane{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:74%;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-16px;padding-inline:16px;scroll-padding:16px;scrollbar-width:none}.lane>*{scroll-snap-align:start}}
+</style></head><body><main class="wrap">
+<section id="now" aria-live="polite"></section>
+<section><h2>Next up</h2><div class="lane" id="next"></div></section>
+<section class="two"><div class="today"><h2>Followers today</h2><div class="big" id="subs"></div><p class="soft" id="total"></p><div id="road" aria-label="Road to 1,000 followers"></div></div>
+<div><div class="head"><h2>What brings followers</h2><div class="seg" id="by" role="group" aria-label="Compare by"><button data-value="views">Views</button><button data-value="likes">Likes</button></div></div><ul id="topics"></ul></div></section>
+<section><h2>Live</h2><div class="lane" id="live"></div></section>
+<section><h2>More numbers</h2>
+<div class="fold"><button>Views, last 30 days</button><div><div><div class="area" id="area"></div></div></div></div>
+<div class="fold"><button>Cover test on the long video</button><div><div><div class="ab"><div><img class="wide" src="deck3.jpg" alt="Cover A"><b>A: 61% of clicks</b><div class="meter"><i style="--v:.61"></i></div></div><div><img class="wide" src="deck1.jpg" alt="Cover B"><b>B: 39% of clicks</b><div class="meter"><i style="--v:.39"></i></div></div></div></div></div></div>
+<p class="soft" style="margin-top:20px;font-size:14px">Example page. The clips and numbers are samples.</p></section>
+</main>
+<script>
+/*KIT.JS*/
+/*BOARD.JS*/
+</script>
+<script>{
+const $ = id => document.getElementById(id), root = document.documentElement;
+if (matchMedia('(prefers-color-scheme: dark)').matches && parent === self) root.dataset.theme = 'dark';
+addEventListener('message', e => { if (e.source === parent) root.dataset.theme = e.data?.dark ? 'dark' : 'light'; });
+const soon = m => Date.now() + m * 60000;
+let clips = [
+  { id: 'a', title: 'The mosquito that would not quit', img: 'buzz.jpg', at: soon(134), state: 'wait' },
+  { id: 'b', title: 'Every hidden spot on the map', img: 'deck3.jpg', wide: 1, at: soon(405), state: 'wait' },
+  { id: 'c', title: 'One shot, twelve bottles', img: 'jug.jpg', at: soon(560), state: 'wait' },
+  { id: 'd', title: 'Blocking a road with four people', img: 'hood.jpg', at: soon(41), state: 'next' },
+  { id: 'e', title: 'Night flight over the clouds', img: 'ufo.jpg', at: soon(1580), state: 'next' },
+  { id: 'f', title: 'First snow, the full level', img: 'deck2.jpg', wide: 1, state: 'live', views: 4820 },
+];
+const clock = t => new Date(t).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+const make = (tag, cls, text) => Object.assign(document.createElement(tag), { className: cls || '', textContent: text || '' });
+const shot = (c, cls) => { const d = make('div', cls), i = make('img', c.wide ? 'wide' : 'tall'); i.src = c.img; i.alt = ''; d.dataset.move = c.id; d.append(i); return d; };
+function set(id, state, extra) { clips = clips.map(c => c.id === id ? { ...c, ...extra, state } : c); Kit.move(draw); }
+function draw() {
+  const wait = clips.filter(c => c.state === 'wait'), c = wait[0], now = $('now'); now.replaceChildren();
+  if (c) {
+    const side = make('div', 'ask-ok'), box = make('div');
+    side.append(make('div', 'soft', wait.length > 1 ? `Needs your OK, ${wait.length - 1} more after this` : 'Needs your OK, last one'), make('h1', '', c.title), make('p', 'soft', `${c.wide ? 'Long video' : 'Short'}, goes out at ${clock(c.at)}`), box);
+    now.append(shot(c, 'see'), side);
+    const back = { ...c };
+    const undo = () => { clips = clips.map(x => x.id === c.id ? back : x); Kit.move(draw); };
+    Kit.decide(box, { yes: () => { set(c.id, 'next'); Kit.toast('Scheduled', 'Undo', undo); }, no: why => { set(c.id, 'redo', { why }); Kit.toast('Sent back', 'Undo', undo); } });
+  } else { const n = make('div', 'none'); n.append(make('h1', '', 'Nothing needs you'), make('p', 'soft', 'New clips show up here first.')); now.append(n); }
+  $('next').replaceChildren(...clips.filter(c => c.state === 'next').sort((a, b) => a.at - b.at).map(c => {
+    const a = make('article'), t = make('div'), end = make('div', 'end'), b = make('button', 'btn plain', 'Post now');
+    Kit.until(t, c.at); b.onclick = () => set(c.id, 'live', { views: 0 }); end.append(make('span', 'soft', clock(c.at)), b);
+    a.append(shot(c, 'shot'), t, make('h3', '', c.title), end); return a;
+  }));
+  $('live').replaceChildren(...clips.filter(c => c.state === 'live').map(c => { const a = make('article'); a.append(shot(c, 'shot'), make('div', 'out', c.views ? c.views.toLocaleString('en-US') + ' views' : 'Just went live'), make('h3', '', c.title)); return a; }));
+}
+draw();
+Kit.roll($('subs'), 18); $('total').textContent = '342 in total, 158 to go until 500';
+Kit.road($('road'), [{ at: 500, label: '500' }, { at: 1000, label: '1,000' }])(342);
+const TOPICS = [['Outfits', 1840, 131], ['Free cars', 2210, 96], ['Glitches', 1490, 142]], topics = Kit.versus($('topics'));
+const by = k => topics(TOPICS.map(([name, v, l]) => ({ name, value: k === 'views' ? v : l, text: (k === 'views' ? v : l).toLocaleString('en-US') + ` ${k} a video` })));
+Kit.choice($('by'), 'views', by); by('views');
+document.querySelectorAll('.fold').forEach(Kit.fold);
+Kit.area($('area'), 'views')([...Array(30)].map((_, i) => ({ label: new Date(2026, 10, 28 + i).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }), value: Math.round(700 + i * 38 + 240 * Math.sin(i / 2.4)) })));
+}</script></body></html>

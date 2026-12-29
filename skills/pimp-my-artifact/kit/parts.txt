@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pimp My Artifact</title>
+<meta name="claude:search" content="A UI kit shown as working parts: a living gradient, pictures that open, a dock, a prompt box, buttons, switches, sliders, menus, pop-ups, search, charts, lists, picture strip and more. White and minimal with a soft gradient that can be switched between four sets, a black and white look with one accent color, plus a dark mode. Includes a game tracker shown in both looks and an example daily dashboard.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+<style>
+/*KIT.CSS*/
+/*SHOW.CSS*/
+/*BOARD.CSS*/
+/* This page */
+.top{position:sticky;top:0;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;padding:10px max(20px,calc(50% - 590px));}.top::before{content:"";position:absolute;inset:0;z-index:-1;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(20px);opacity:0;transition:opacity var(--t-move) ease}.top.down::before,.away .top::before{opacity:1}
+.top>div{display:flex;gap:10px;align-items:center}
+.top .seg{background:color-mix(in srgb,var(--raise) 76%,transparent)}
+.dots>button{width:40px;padding:0;display:grid;place-items:center}.dots i{width:20px;height:20px;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 25%,transparent);border-radius:50%;background:linear-gradient(135deg in oklab,var(--a),var(--b) 55%,var(--c))}
+.hero{position:relative;margin-top:calc(-1*var(--bar,64px));padding-block:calc(var(--bar,64px) + 20px) 24px}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(28px,3.2vw,40px);letter-spacing:-.04em}.hero p{margin:8px 0 18px;max-width:34ch}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.pane{border-radius:var(--r-big);background:var(--raise);padding:22px}
+.glass{background:color-mix(in srgb,var(--top) 78%,transparent);backdrop-filter:blur(24px);box-shadow:var(--float)}
+.hero .area{height:150px}.hero .pane{padding:16px 20px 8px}.hero .head{margin-bottom:8px}
+.big{font-size:40px;font-weight:600;letter-spacing:-.045em;line-height:1.05;font-variant-numeric:tabular-nums}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+section{padding-block:36px}section>h2{font-size:30px;margin-bottom:18px}
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.bento>*{grid-column:span var(--w,4)}.bento h3{font-size:16px;letter-spacing:-.01em;margin-bottom:14px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.stack{display:grid;gap:14px}
+.strip img{display:block;width:min(400px,76vw);aspect-ratio:16/10;object-fit:cover;border-radius:16px}.strip b{display:block;margin-top:10px;font-weight:550}.strip img{width:min(480px,74vw)}
+.bone{height:16px}.pane:has(>.bars){display:flex;flex-direction:column}.pane>.bars{flex:1;min-height:148px}.docked{position:relative;overflow:hidden;display:grid;justify-items:center;padding-block:22px 40px}.docked h3{justify-self:start;position:relative;margin-bottom:34px}.docked .mesh::after{background:none}.docked .mesh{opacity:.9}.docked .dock{position:relative}
+.people{display:flex;align-items:center;gap:14px;min-height:56px}
+.center{display:grid;justify-items:center;gap:12px;text-align:center}.ringbox{position:relative;display:grid;place-items:center}.ringbox .big{position:absolute;font-size:32px}
+iframe{position:fixed;inset:var(--bar,64px) 0 0;width:100%;height:calc(100% - var(--bar,64px));border:0;background:var(--bg);opacity:0;visibility:hidden;transition:opacity var(--t-move) ease,visibility var(--t-move)}iframe.on{opacity:1;visibility:visible}
+main{transition:opacity var(--t-move) ease}body.away{overflow:hidden}body.away main{opacity:0;visibility:hidden}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.bento>*{grid-column:span var(--m,6)}}
+@media(max-width:600px){.bento>*{grid-column:1/-1}.top{padding-inline:12px;gap:8px}.top>div{width:100%;justify-content:space-between}#view{display:flex;flex:1}#view>button{flex:1;padding:0 6px}.wrap{width:calc(100% - 32px)}.pane{padding:18px}section{padding-block:24px}}
+</style></head><body>
+<div class="top"><div><div class="seg" id="view" role="group" aria-label="Page"><button data-value="kit">Parts</button><button data-value="with">Tracker</button><button data-value="auto">Automatic</button><button data-value="board">Dashboard</button></div></div>
+<div><div class="seg dots" id="grad" role="group" aria-label="Gradient"></div><label class="flow" style="cursor:pointer">Dark <input type="checkbox" role="switch" class="switch" id="dark"></label></div></div>
+<main>
+<header class="hero"><div class="mesh"></div><div class="wrap">
+<div><h1>Pimp My Artifact</h1><p>The parts your pages are built from. Click around, they all work.</p>
+<div class="acts"><button class="btn" id="find"></button><button class="btn plain" id="replay">Replay the chart</button></div></div>
+<div class="pane glass"><div class="head"><div><div class="soft">Plays</div><div class="big" id="plays"></div></div>
+<div class="seg" id="range" role="group" aria-label="Period"><button data-value="7">Week</button><button data-value="30">Month</button><button data-value="90">Quarter</button></div></div>
+<div class="area" id="area"></div><div class="fold" id="nums" style="border:0;margin-top:6px"><button>Show the numbers</button><div><div><div class="scroll" style="max-height:220px;overflow:auto"><table><thead><tr><th>Day</th><th>Plays</th></tr></thead><tbody></tbody></table></div></div></div></div></div>
+</div></header>
+<div class="wrap">
+<section><h2>Showpieces</h2><div class="bento">
+<div class="pane" style="--w:7;--m:12"><div class="head" style="align-items:center;margin-bottom:10px"><h3 style="margin:0">Pictures that open</h3><div class="flow"><button class="btn icon" id="prev" aria-label="Previous"></button><button class="btn icon" id="next" aria-label="Next"></button></div></div><div class="strip" id="strip"></div></div>
+<div class="pane" style="--w:5;--m:12"><div class="head" style="align-items:center;margin-bottom:10px"><h3 style="margin:0">Throw a picture</h3><button class="btn plain" id="throw">Next</button></div><div class="deck" id="deck" role="group" aria-label="Pictures. Use the arrow keys"></div></div>
+<div class="pane" style="--w:7;--m:12"><h3>Before and after</h3><div class="compare" id="compare"><img src="before.jpg" alt="Game tracker made without the kit"><img src="after.jpg" alt="The same tracker made with the kit"><input type="range" value="50" aria-label="Show more of before or after"><i></i><span>Before</span><span>After</span></div></div>
+<div class="pane" style="--w:5;--m:12;display:flex;flex-direction:column"><h3>Prompt box</h3><p id="reply" class="soft" style="flex:1;min-height:124px;margin-bottom:16px" aria-live="polite">Ask for something and watch the edge while it works.</p><form class="ask" id="ask"><textarea id="q" rows="1" aria-label="Your question" placeholder="Describe a page"></textarea><div><span class="soft" style="font-size:14px">Sample answers</span><button class="btn" aria-label="Send"></button></div></form></div>
+<div class="pane docked" style="--w:12;--m:12"><div class="mesh"></div><h3>Dock</h3><div class="dock" id="dock"></div></div>
+</div></section>
+<section><h2>Comments</h2><div class="bento">
+<div class="pane" style="--w:7;--m:12"><h3>Comment on a picture</h3><div id="notes"></div></div>
+<div class="pane" style="--w:5;--m:12"><h3>OK or not OK</h3><img class="wide" src="deck2.jpg" alt="Snowy woods with a glowing bottle on a stump" style="margin-bottom:14px"><div id="okbox"></div><p class="soft" id="oknote" style="margin-top:14px" aria-live="polite">NOT OK asks what should change.</p></div>
+</div></section>
+<section><h2>Controls</h2><div class="bento">
+<div class="pane" style="--w:5"><h3>Buttons</h3><div class="stack"><div class="flow"><button class="btn" id="save">Save changes</button><button class="btn blend">Start</button><button class="btn plain">Cancel</button></div><div class="flow" id="icons"><button class="btn" disabled>Not ready yet</button></div></div></div>
+<div class="pane" style="--w:3"><h3>Switches</h3><label class="line">Sound<input type="checkbox" role="switch" class="switch" id="s1" checked></label><label class="line">Night mode<input type="checkbox" role="switch" class="switch" id="s2"></label></div>
+<div class="pane" style="--w:4;--m:12"><h3>Slider and stepper</h3><div class="line" style="cursor:default"><label for="vol">Volume</label><b id="volume" style="font-weight:550;font-variant-numeric:tabular-nums"></b></div><input type="range" class="slider" id="vol" value="64"><div class="line" style="cursor:default;margin-top:6px">Players<div class="step"><button class="btn icon" id="less" aria-label="Fewer players"></button><output id="players">2</output><button class="btn icon" id="plus" aria-label="More players"></button></div></div></div>
+<div class="pane" style="--w:7;--m:12"><h3>Pick several</h3><div class="chips" id="chips"></div><p class="soft" id="picked" style="margin-top:14px"></p></div>
+<div class="pane" style="--w:5;--m:12"><h3>Text field</h3><form class="flow" id="mail" style="flex-wrap:nowrap"><input class="field" id="name" placeholder="Name your game" aria-label="Name your game" autocomplete="off"><button class="btn" disabled>Add</button></form><p class="soft" id="mailnote" style="margin-top:14px">The button wakes up once there is something to add.</p></div>
+</div></section>
+<section><h2>Things that open</h2><div class="bento">
+<div class="pane" style="--w:4"><h3>Menu</h3><button class="btn plain" id="menu"></button></div>
+<div class="pane" style="--w:4"><h3>Pop-up and side panel</h3><div class="flow"><button class="btn plain" id="openModal">Pop-up</button><button class="btn plain" id="openSheet">Side panel</button></div></div>
+<div class="pane" style="--w:4;--m:12"><h3>Messages that stack</h3><button class="btn plain" id="openToast">Delete a level</button></div>
+<div class="pane" style="--w:12;--m:12"><h3>Questions that unfold</h3><div class="fold" data-open><button>Does every page look the same?</button><div><div><p class="soft">No. The kit fixes how things move and respond. Each project brings its own gradient, type and pictures.</p></div></div></div><div class="fold"><button>What happens on a phone?</button><div><div><p class="soft">Side panels come up from the bottom, panels stack, and everything stays big enough for a thumb.</p></div></div></div><div class="fold" style="border:0"><button>What if I turn motion off?</button><div><div><p class="soft">Movement stops and short fades stay, so you can still follow what changed.</p></div></div></div></div>
+</div></section>
+<section><h2>Data</h2><div class="bento">
+<div class="pane" style="--w:5;--m:12"><h3>Bars</h3><div class="bars" id="bars"></div></div>
+<div class="pane center" style="--w:3"><h3 style="justify-self:start">Ring</h3><div class="ringbox"><svg class="ring" width="136" height="136" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="rg"><stop stop-color="var(--g1)"/><stop offset="1" stop-color="var(--g2)"/></linearGradient></defs><circle class="rest" cx="60" cy="60" r="52"/><circle class="on" id="ring" cx="60" cy="60" r="52" pathLength="100" stroke="url(#rg)"/></svg><div class="big" id="ringn"></div></div><button class="btn plain" id="more">Finish a level</button></div>
+<div class="pane" style="--w:4"><h3>Loading</h3><div id="load" class="stack" style="min-height:140px"></div><button class="btn plain" id="reload" style="margin-top:10px">Load again</button></div>
+</div><p class="soft" style="font-size:14px;margin-top:12px">All numbers on this page are samples.</p></section>
+<section><h2>Lists and files</h2><div class="bento">
+<div class="pane" style="--w:6;--m:12"><h3>Checklist</h3><ul class="list" id="todo"></ul><p></p></div>
+<div class="pane" style="--w:6;--m:12;display:flex;flex-direction:column"><h3>Drop files</h3><label class="drop" id="drop" style="flex:1"><input type="file" multiple><span id="dropico"></span><b style="font-weight:550" id="dropword">Drop files here or click to choose</b><span class="soft" id="dropsub">They stay on your computer.</span></label></div>
+</div></section>
+</div></main>
+<iframe id="with" src="with.html" title="Game tracker with a gradient for each game"></iframe><iframe id="auto" src="auto.html" title="Game tracker in black and white with one accent color"></iframe><iframe id="board" src="board.html" title="Example daily dashboard with an OK button"></iframe>
+<dialog class="modal" id="modal" aria-labelledby="mt"><h3 id="mt">Start over?</h3><p class="soft">Your progress in this level is cleared. Your unlocked levels stay.</p><div class="ends"><button class="btn plain" data-close>Keep playing</button><button class="btn" data-close>Start over</button></div></dialog>
+<dialog class="sheet" id="sheet" aria-labelledby="st"><div class="head"><h3 id="st" style="margin:0">Settings</h3><button class="btn icon" data-close aria-label="Close" id="shut"></button></div><label class="line">Music<input type="checkbox" role="switch" class="switch" id="p1" checked></label><label class="line">Vibration<input type="checkbox" role="switch" class="switch" id="p2"></label><div class="line" style="cursor:default"><label for="sens">Aim speed</label><b id="sensn" style="font-weight:550"></b></div><input type="range" class="slider" id="sens" value="40"><div class="ends"><button class="btn" data-close>Done</button></div></dialog>
+<dialog class="story" id="story" aria-labelledby="sth"><img alt=""><div><div><h3 id="sth"></h3><p class="soft" id="stp"></p></div><div class="flow"><button class="btn plain" data-close>Close</button></div></div></dialog>
+<dialog class="search" id="search" aria-label="Search"></dialog>
+<script src="data.js"></script><script>
+/*KIT.JS*/
+/*SHOW.JS*/
+/*BOARD.JS*/
+</script><script>{
+const $ = id => document.getElementById(id), root = document.documentElement, ic = Kit.icon;
+const GRADS = { Plain: ['#0a0a0a', '#0a0a0a', '#0a0a0a'], Tide: ['#2f7bff', '#3fd0e0', '#dcf58a'], Bloom: ['#ff5a4f', '#ff8fb8', '#ffd9a8'], Mint: ['#0fa77b', '#7fe3a4', '#f3f5a6'], Mono: ['#3a3f4b', '#9aa1ae', '#e2e5ea'] };
+let grad = 'Tide';
+const share = () => document.querySelectorAll('iframe').forEach(f => f.contentWindow?.postMessage({ dark: root.dataset.theme === 'dark' }, '*'));
+$('grad').innerHTML = Object.entries(GRADS).map(([n, c]) => `<button data-value="${n}" aria-label="${n}" title="${n}"><i style="--a:${c[0]};--b:${c[1]};--c:${c[2]}"></i></button>`).join('');
+const paintGrad = n => { grad = n; if (n === 'Plain') { root.dataset.look = 'plain'; [1, 2, 3].forEach(i => root.style.removeProperty('--g' + i)); } else { delete root.dataset.look; GRADS[n].forEach((c, i) => root.style.setProperty('--g' + (i + 1), c)); } Kit.store.set('kit-grad', n); };
+const saved = Kit.store.get('kit-grad', 'Tide'), first = GRADS[saved] ? saved : 'Tide'; paintGrad(first);
+const gradChoice = Kit.choice($('grad'), first, paintGrad);
+const setDark = on => { root.dataset.theme = on ? 'dark' : 'light'; $('dark').checked = on; share(); };
+setDark(root.dataset.theme === 'dark'); const flip = on => { $('dark').checked = on; Kit.spread($('dark'), () => setDark(on)); }; $('dark').onchange = e => flip(e.target.checked); $('with').onload = $('auto').onload = $('board').onload = share;
+new ResizeObserver(() => root.style.setProperty('--bar', document.querySelector('.top').offsetHeight + 'px')).observe(document.querySelector('.top'));
+addEventListener('scroll', () => document.querySelector('.top').classList.toggle('down', scrollY > 12), { passive: true });
+const view = v => { document.body.classList.toggle('away', v !== 'kit'); document.querySelectorAll('iframe').forEach(f => f.classList.toggle('on', f.id === v)); };
+const viewChoice = Kit.choice($('view'), 'kit', view);
+
+// chart
+const DAYS = [...Array(90)].map((_, i) => ({ label: new Date(2026, 8, 29 + i).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }), value: Math.round(90 + i * 1.7 + 34 * Math.sin(i / 2.2) + 22 * Math.sin(i / 7 + 1) + (i * 37 % 19)) }));
+const setArea = Kit.area($('area'), 'plays');
+const range = n => { const d = DAYS.slice(-n); setArea(d); Kit.roll($('plays'), d.reduce((a, b) => a + b.value, 0)); $('nums').querySelector('tbody').innerHTML = d.toReversed().map(x => `<tr><td>${x.label}</td><td>${x.value}</td></tr>`).join(''); };
+let span = '30'; Kit.choice($('range'), span, v => { span = v; range(+v); }); range(30);
+$('replay').onclick = () => { setArea(DAYS.slice(-span).map(d => ({ ...d, value: 0.001 }))); setTimeout(() => range(+span), 350); };
+
+// controls
+$('save').onclick = e => Kit.pending(e.currentTarget, () => new Promise(r => setTimeout(r, 1100)), 'Saved');
+$('icons').insertAdjacentHTML('afterbegin', [['copy', 'Copy'], ['bell', 'Notify'], ['edit', 'Edit']].map(([i, t]) => `<button class="btn icon" aria-label="${t}" data-tip="${t}">${ic(i)}</button>`).join(''));
+Kit.slider($('vol'), v => $('volume').textContent = v + '%'); Kit.slider($('sens'), v => $('sensn').textContent = v);
+$('less').innerHTML = ic('minus'); $('plus').innerHTML = ic('plus'); let players = 2;
+const seat = d => { players += d; Kit.roll($('players'), players); $('less').disabled = players <= 1; $('plus').disabled = players >= 8; };
+$('less').onclick = () => seat(-1); $('plus').onclick = () => seat(1);
+const picked = new Set(['Strategy', 'Stealth']);
+$('chips').innerHTML = ['Strategy', 'Shooter', 'Stealth', 'Parkour', 'Puzzle', 'Open world', 'Multiplayer'].map(c => `<button class="chip" aria-pressed="${picked.has(c)}">${c}</button>`).join('');
+const words = () => Kit.say($('picked'), picked.size ? [...picked].join(', ') : 'Nothing picked');
+$('chips').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; const t = b.textContent; picked.has(t) ? picked.delete(t) : picked.add(t); b.setAttribute('aria-pressed', picked.has(t)); words(); }; words();
+const add = $('mail').querySelector('button');
+$('name').oninput = () => add.disabled = !$('name').value.trim();
+$('mail').onsubmit = e => { e.preventDefault(); const n = $('name').value.trim(); if (!n) return; Kit.say($('mailnote'), `Added ${n}.`); $('name').value = ''; add.disabled = true; };
+
+// things that open
+$('menu').innerHTML = 'Level options' + ic('down');
+Kit.menu($('menu'), [['Play', 'play'], ['Rename', 'edit'], ['Duplicate', 'copy'], ['Delete', 'trash']].map(([label, icon]) => ({ label, icon, act: () => Kit.toast(`You picked ${label}`) })));
+const modal = Kit.dialog($('modal')), sheet = Kit.dialog($('sheet')); $('shut').innerHTML = ic('x');
+$('openModal').onclick = () => modal.showModal(); $('openSheet').onclick = () => sheet.showModal();
+let gone = 0; $('openToast').onclick = () => { const n = ++gone; Kit.toast(`Level ${n} deleted`, 'Undo', () => Kit.toast(`Level ${n} is back`)); };
+document.querySelectorAll('.fold').forEach(Kit.fold);
+const openSearch = Kit.search($('search'), [
+  { label: 'Open the pop-up', icon: 'copy', act: () => modal.showModal() }, { label: 'Open the side panel', icon: 'right', act: () => sheet.showModal() },
+  { label: 'Go to the game tracker', icon: 'play', act: () => { viewChoice.set('with'); view('with'); } }, { label: 'Switch dark mode', icon: 'bell', act: () => setTimeout(() => flip(root.dataset.theme !== 'dark'), 230) },
+  ...Object.keys(GRADS).map(n => ({ label: n === 'Plain' ? 'Use black and white' : `Use the ${n} gradient`, icon: 'edit', act: () => { gradChoice.set(n); paintGrad(n); } })) ]);
+$('find').innerHTML = ic('search') + 'Search anything'; $('find').onclick = openSearch;
+
+// data
+Kit.bars($('bars'), [['Mon', 38], ['Tue', 52], ['Wed', 47], ['Thu', 71], ['Fri', 88], ['Sat', 104], ['Sun', 96]].map(([label, value]) => ({ label, value })), 'plays');
+let lv = 6; const ring = () => { $('ring').style.setProperty('--v', lv / 12 * 100); Kit.count($('ringn'), lv, n => Math.round(n) + '/12'); }; ring();
+$('more').onclick = () => { lv = lv === 12 ? 1 : lv + 1; ring(); };
+const PEOPLE = [['Best run', 'Level 24, one shot'], ['Longest night', 'Four lives left']];
+function load() {
+  $('reload').disabled = true;
+  $('load').innerHTML = '<div class="people"><div class="bone" style="width:44px;height:44px;border-radius:12px"></div><div class="stack" style="flex:1;gap:8px"><div class="bone" style="width:50%"></div><div class="bone" style="width:80%"></div></div></div>'.repeat(2);
+  setTimeout(() => { $('load').innerHTML = PEOPLE.map(([a, b], i) => `<div class="people"><img src="${i ? 'buzz' : 'jug'}.jpg" alt="" style="width:44px;height:44px;border-radius:12px;object-fit:cover"><div><b style="font-weight:550">${a}</b><div class="soft">${b}</div></div></div>`).join(''); $('load').animate({ opacity: [0, 1] }, 300); $('reload').disabled = false; }, 1400);
+}
+load(); $('reload').onclick = load;
+
+// showpieces
+Kit.glow(document.querySelector('.hero .mesh')); Kit.reveal(document.querySelector('h1'));
+document.querySelectorAll('.bento').forEach(Kit.edge);
+const tell = Kit.story($('story'));
+const openGame = (g, img) => tell(img, () => { $('story').querySelector('img').src = g.id + '.jpg'; $('sth').textContent = g.name; $('stp').textContent = g.about; });
+$('strip').innerHTML = GAMES.map(g => `<button class="opens" data-id="${g.id}"><img src="${g.id}.jpg" alt=""><b>${g.name}</b></button>`).join('');
+$('strip').onclick = e => { const b = e.target.closest('.opens'); if (b) openGame(GAMES.find(g => g.id === b.dataset.id), b.querySelector('img')); };
+$('dock').innerHTML = GAMES.map(g => `<button data-id="${g.id}" aria-label="${g.name}" title="${g.name}"><img src="${g.id}.jpg" alt=""></button>`).join('') + `<button data-find aria-label="Search" title="Search">${ic('search')}</button>`;
+Kit.dock($('dock'));
+$('dock').onclick = e => { const b = e.target.closest('button'); if (!b) return; if ('find' in b.dataset) openSearch(); else openGame(GAMES.find(g => g.id === b.dataset.id), b.querySelector('img')); };
+$('deck').innerHTML = [['deck2', 'First snow'], ['deck1', 'Harbour'], ['deck3', 'Two views'], ['deck4', 'Too slow']].map(([f, n]) => `<figure><img src="${f}.jpg" alt="" draggable="false"><figcaption>${n}</figcaption></figure>`).join('');
+const throwOne = Kit.deck($('deck')); $('throw').onclick = () => throwOne(1);
+Kit.compare($('compare')); $('ask').querySelector('.btn').innerHTML = ic('up');
+const ANSWERS = ['Start with one strong picture and one sentence. Put the thing people came to do right under it, already working, then let the rest stay quiet.', 'I would open on the result, not the settings. One button does the main job, and everything else waits in a side panel.', 'Keep it to three parts: what it is, what to do next, and proof that it works. The gradient sits behind the first one only.'];
+let turn = 0;
+Kit.ask($('ask'), async () => { $('reply').run = null; Kit.say($('reply'), 'Thinking'); await new Promise(r => setTimeout(r, 1500)); $('reply').getAnimations().forEach(a => a.cancel()); await Kit.write($('reply'), ANSWERS[turn++ % ANSWERS.length]); });
+
+// comments
+Kit.notes($('notes'), { img: 'ufo.jpg', alt: 'A UFO flying over clouds at night', notes: [{ id: 'a', x: .4, y: .66, text: 'Make the UFO bigger' }, { id: 'b', x: .674, y: .17, text: 'Love this moon, keep it' }] });
+Kit.decide($('okbox'), { yes: () => Kit.say($('oknote'), 'Approved.'), no: why => { Kit.say($('oknote'), `Sent back: ${why}`); const i = $('okbox').querySelector('input'); i.value = ''; i.dispatchEvent(new Event('input')); } });
+
+// pictures and lists
+$('prev').innerHTML = ic('left'); $('next').innerHTML = ic('right');
+Kit.strip($('strip'), $('prev'), $('next'));
+let todo = [['Pick the final name', 0], ['Test on the phone', 0], ['Record the trailer', 0], ['Draw the logo', 1]].map(([text, done], i) => ({ id: i, text, done: !!done })), wait;
+const rows = Kit.list($('todo'), t => { const li = document.createElement('li'); li.className = 'row'; li.innerHTML = `<label><input type="checkbox" id="todo${t.id}"><span class="tick"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2.5 7.5 5.7 10.5 11.5 4"/></svg></span><span class="t">${t.text}</span></label>`; li.querySelector('input').onchange = e => { t.done = e.target.checked; clearTimeout(wait); wait = setTimeout(show, 450); }; return li; }, (li, t) => li.querySelector('input').checked = t.done);
+const show = () => rows([...todo].sort((a, b) => a.done - b.done)); show();
+$('dropico').innerHTML = ic('up');
+Kit.drop($('drop'), f => { Kit.say($('dropword'), f.length === 1 ? f[0].name : f.length + ' files'); Kit.say($('dropsub'), Math.max(1, Math.round(f.reduce((a, b) => a + b.size, 0) / 1024)).toLocaleString('en-US') + ' KB, ready to use'); });
+seat(0);
+}</script></body></html>
